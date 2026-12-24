@@ -1,0 +1,80 @@
+# @tone1 声調 1 音節
+@mono
+妈 ma1 お母さん / 麻 ma2 麻 / 马 ma3 馬 / 骂 ma4 叱る
+汤 tang1 スープ / 糖 tang2 砂糖、あめ / 躺 tang3 横になる / 烫 tang4 熱い
+书 shu1 本 / 熟 shu2 よく知っている / 鼠 shu3 ねずみ / 树 shu4 木
+衣 yi1 衣服 / 姨 yi2 おば / 椅 yi3 椅子 / 意 yi4 意味
+八 ba1 8 / 拔 ba2 抜く / 把 ba3 握る / 爸 ba4 お父さん
+@pair
+今天 jin1 tian1 今日 / 咖啡 ka1 fei1 コーヒー / 飞机 fei1 ji1 飛行機 / 公司 gong1 si1 会社
+中国 zhong1 guo2 中国 / 今年 jin1 nian2 今年 / 中文 zhong1 wen2 中国語 / 新年 xin1 nian2 新年
+机场 ji1 chang3 空港 / 铅笔 qian1 bi3 鉛筆 / 开始 kai1 shi3 始める / 喝水 he1 shui3 水を飲む
+工作 gong1 zuo4 仕事 / 高兴 gao1 xing4 うれしい / 音乐 yin1 yue4 音楽 / 商店 shang1 dian4 店
+明天 ming2 tian1 明日 / 时间 shi2 jian1 時間 / 房间 fang2 jian1 部屋 / 昨天 zuo2 tian1 昨日
+学习 xue2 xi2 勉強する / 银行 yin2 hang2 銀行 / 同学 tong2 xue2 同級生 / 足球 zu2 qiu2 サッカー
+没有 mei2 you3 ない / 啤酒 pi2 jiu3 ビール / 牛奶 niu2 nai3 牛乳 / 苹果 ping2 guo3 りんご
+学校 xue2 xiao4 学校 / 牛肉 niu2 rou4 牛肉 / 迟到 chi2 dao4 遅刻する / 颜色 yan2 se4 色
+老师 lao3 shi1 先生 / 手机 shou3 ji1 スマホ / 北京 bei3 jing1 北京 / 火车 huo3 che1 列車
+美国 mei3 guo2 アメリカ / 旅行 lv3 xing2 旅行する / 每年 mei3 nian2 毎年 / 法国 fa3 guo2 フランス
+你好 ni3 hao3 こんにちは / 水果 shui3 guo3 果物 / 洗澡 xi3 zao3 風呂に入る / 手表 shou3 biao3 腕時計
+米饭 mi3 fan4 ご飯 / 请问 qing3 wen4 お尋ねします / 好看 hao3 kan4 きれい / 感谢 gan3 xie4 感謝する
+大家 da4 jia1 みんな / 面包 mian4 bao1 パン / 上班 shang4 ban1 出勤する / 蛋糕 dan4 gao1 ケーキ
+去年 qu4 nian2 去年 / 问题 wen4 ti2 問題 / 大学 da4 xue2 大学 / 地图 di4 tu2 地図
+日本 ri4 ben3 日本 / 电脑 dian4 nao3 パソコン / 汉语 han4 yu3 中国語 / 下雨 xia4 yu3 雨が降る
+电话 dian4 hua4 電話 / 再见 zai4 jian4 さようなら / 饭店 fan4 dian4 ホテル、レストラン / 电视 dian4 shi4 テレビ
+妈妈 ma1 ma5 お母さん / 东西 dong1 xi5 物 / 衣服 yi1 fu5 服 / 先生 xian1 sheng5 〜さん（男性）
+朋友 peng2 you5 友だち / 名字 ming2 zi5 名前 / 孩子 hai2 zi5 子ども / 学生 xue2 sheng5 学生
+我们 wo3 men5 私たち / 喜欢 xi3 huan5 好き / 早上 zao3 shang5 朝 / 怎么 zen3 me5 どうやって
+谢谢 xie4 xie5 ありがとう / 漂亮 piao4 liang5 きれい / 爸爸 ba4 ba5 お父さん / 认识 ren4 shi5 知り合う
+@contrast bp | b ／ p | 違いは、声が濁るかどうかではなく息の強さ。b は息をほとんど出さずに「パ」、p は口の前の紙が揺れるくらい強く「パッ」。日本語の「バ」にはしない。
+爸 ba4 お父さん / 怕 pa4 怖がる
+饱 bao3 満腹 / 跑 pao3 走る
+白 bai2 白い / 牌 pai2 札、ブランド
+@contrast dt | d ／ t | b／p と同じ関係。d は息を出さずに「タ」、t は息を強く出して「タッ」。
+肚 du4 腹 / 兔 tu4 うさぎ
+动 dong4 動く / 痛 tong4 痛い
+掉 diao4 落ちる / 跳 tiao4 跳ぶ
+@contrast gk | g ／ k | g は息を出さずに「カ」、k はのどの奥から息を強く出して「カッ」。
+狗 gou3 犬 / 口 kou3 口
+干 gan4 する、やる / 看 kan4 見る
+古 gu3 古い / 苦 ku3 苦い
+@contrast jq | j ／ q | どちらも口を横に引いた「チ」。j は息を出さず、q は息を強く出す。
+鸡 ji1 にわとり / 七 qi1 7
+级 ji2 級 / 骑 qi2 またがって乗る
+近 jin4 近い / 庆 qing4 祝う
+@contrast zhch | zh ／ ch | 舌先を上あごの少し奥に近づけて出す「チ」に近い音。zh は息を出さず、ch は息を強く出す。
+住 zhu4 住む / 处 chu4 場所
+找 zhao3 探す / 炒 chao3 炒める
+只 zhi1 〜匹 / 吃 chi1 食べる
+@contrast zc | z ／ c | 日本語の「ツ」の位置。z は息を出さず、c は息を強く出す。
+在 zai4 いる、ある / 菜 cai4 料理
+字 zi4 字 / 次 ci4 〜回
+早 zao3 早い / 草 cao3 草
+@contrast shx | sh ／ x | x は口を横に引いた「シ」。sh は舌先を上あごの奥へ反らせ、こもった「シ」になる。
+是 shi4 〜だ / 细 xi4 細い
+山 shan1 山 / 先 xian1 先
+少 shao3 少ない / 小 xiao3 小さい
+@contrast zhj | zh ／ j | j は口を横に引き、舌を平らにする。zh は舌先を反らせ、口の奥で響かせる。
+知 zhi1 知る / 鸡 ji1 にわとり
+猪 zhu1 豚 / 居 ju1 住む
+找 zhao3 探す / 脚 jiao3 足
+@contrast ssh | s ／ sh | s は舌先を下の歯の裏に置く。sh は舌先を反らせて上あごに近づける。
+四 si4 4 / 是 shi4 〜だ
+三 san1 3 / 山 shan1 山
+扫 sao3 掃く / 少 shao3 少ない
+@contrast rl | r ／ l | l は舌先を上の歯ぐきに付ける。r は舌先をどこにも付けず、奥へ反らせたまま声を出す。日本語のラ行はどちらでもない。
+热 re4 熱い / 乐 le4 楽しい
+肉 rou4 肉 / 漏 lou4 漏れる
+让 rang4 〜させる / 浪 lang4 波
+@contrast nng | n ／ ng | n は「案内」の「ン」で、舌先を歯ぐきに付けて終わる。ng は「案外」の「ン」で、舌先を付けず、鼻に響かせて終わる。
+饭 fan4 ご飯 / 放 fang4 置く
+山 shan1 山 / 伤 shang1 傷
+信 xin4 信じる / 姓 xing4 姓は〜だ
+@contrast uv | u ／ ü | u は唇を丸く突き出し、舌を奥に引く「ウ」。ü は唇を u の形にしたまま「イ」と言う。
+路 lu4 道 / 绿 lv4 緑の
+五 wu3 5 / 雨 yu3 雨
+书 shu1 本 / 需 xu1 必要とする
+@contrast fh | f ／ h | f は上の歯を下唇に軽く当てる。h はのどの奥で息をこする。日本語の「フ」はどちらでもない。
+飞 fei1 飛ぶ / 黑 hei1 黒い
+福 fu2 福 / 湖 hu2 湖
+饭 fan4 ご飯 / 汉 han4 漢
