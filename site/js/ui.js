@@ -52,16 +52,16 @@ export const toneSvg = (t, prev, next) => `<svg viewBox="0 -1 100 52" preserveAs
 export const shapeSvg = ts => `<svg viewBox="0 -1 ${ts.length * 100} 52" preserveAspectRatio="none" aria-hidden="true">${staff(ts.length * 100)}${ts.map((t, i) => `<g transform="translate(${i * 100})"><path class="tn c${t}" d="${path(levels(t, ts[i - 1], ts[i + 1]))}"/></g>`).join('')}</svg>`;
 export const NAME = { 1: '高く平ら', 2: '上がる', 3: '低い', 4: '下がる', 5: '軽く短い' };
 
-/** 文を、旋律・漢字・拼音の 3 段で組む。marks は音節ごとの判定 */
-export function sentence(s, { size = '', py = true, mel = true, marks = null, tap = true } = {}) {
+/** 文を、旋律・漢字・拼音の 3 段で組む */
+export function sentence(s, { size = '', py = true, mel = true, tap = true } = {}) {
   const box = h('div.sent' + (size ? '.' + size : '') + (py ? '' : '.nopy'), { lang: 'zh-Hans' }), gl = h('p.gloss', { 'aria-live': 'polite' });
   const all = s.w.flatMap((w, i) => w.t.map((t, k) => ({ t, end: k === w.t.length - 1 && !!w.p })));
   let n = 0;
   for (const w of s.w) {
     const p = w.py.split(' ');
     const kids = [...w.h].map((c, i) => {
-      const q = n++, prev = q && !all[q - 1].end ? all[q - 1].t : null, next = all[q].end || q + 1 >= all.length ? null : all[q + 1].t, m = marks?.[q]?.k;
-      return h('span.sy' + (m && m !== 'ok' ? '.' + m : ''), null, mel && h('span', { html: toneSvg(w.t[i], prev, next) }), h('span.h', null, c), py && h('span.p', { lang: 'zh-Latn' }, p[i]));
+      const q = n++, prev = q && !all[q - 1].end ? all[q - 1].t : null, next = all[q].end || q + 1 >= all.length ? null : all[q + 1].t;
+      return h('span.sy', null, mel && h('span', { html: toneSvg(w.t[i], prev, next) }), h('span.h', null, c), py && h('span.p', { lang: 'zh-Latn' }, p[i]));
     });
     const e = tap ? h('button.w', { 'aria-expanded': 'false', on: { click: () => { const o = e.getAttribute('aria-expanded') === 'true'; box.querySelectorAll('.w').forEach(x => x.setAttribute('aria-expanded', 'false')); gl.replaceChildren(); if (!o) { e.setAttribute('aria-expanded', 'true'); gl.append(h('b.zh', { lang: 'zh-Hans' }, w.h), ' ', w.py, '　', w.g); } } } }, kids) : h('span.w', { style: 'cursor:inherit' }, kids);
     box.append(w.p ? h('span.wp', null, e, h('span.pu', { 'aria-hidden': 'true' }, w.p)) : e); // 句読点だけが次の行に落ちないよう、前の語とひとまとめにする
