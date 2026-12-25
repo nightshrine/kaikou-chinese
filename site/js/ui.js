@@ -9,7 +9,22 @@ export function h(tag, attrs, ...kids) {
     else if (k === 'style') e.style.cssText = v;
     else e.setAttribute(k, v === true ? '' : v);
   }
-  return put(e, kids);
+  put(e, kids);
+  if (SEG && (cls.includes('ask') || cls.includes('big')) && !cls.includes('zh')) { e.classList.add('ph'); for (const n of e.childNodes) if (n.nodeType === 3) n.data = phrases(n.data).join('\u200b'); }
+  return e;
+}
+/** Safari は文節で改行する指定（word-break: auto-phrase）に対応していない。見出しだけ、文節の切れ目に改行してよい印（ゼロ幅の空白）を入れて代わりにする */
+const SEG = globalThis.CSS && !CSS.supports('word-break', 'auto-phrase') && Intl.Segmenter ? new Intl.Segmenter('ja', { granularity: 'word' }) : null;
+/** 文節の近似。ひらがなか記号で終わる語の次に、漢字・カタカナ・英数字の語が来たら切る。「お名前」の「お」や「知り合う」の「知り」の後ろでは切らない */
+export function phrases(t, seg = SEG || new Intl.Segmenter('ja', { granularity: 'word' })) {
+  const out = []; let p = ''; for (const { segment: w } of seg.segment(t)) { if (out.length && !/^[おご]$/.test(p) && !/(?!少)\p{sc=Han}[いきぎしちびみり]$/u.test(out.at(-1)) && /[\p{sc=Hiragana}、。・）」]$/u.test(out.at(-1)) && /^[\p{sc=Han}\p{sc=Katakana}A-Za-z0-9「（]/u.test(w)) out.push(w); else if (out.length) out[out.length - 1] += w; else out.push(w); p = w; }
+  return out;
+}
+/** e が下の固定ボタンに隠れていたら、見える所まで画面を送る。長くて入りきらないときは先頭を優先する */
+export function reveal(e) {
+  const f = document.querySelector('.foot'); if (!e?.isConnected || !f) return;
+  const r = e.getBoundingClientRect(), d = Math.min(r.bottom + 12 - f.getBoundingClientRect().top, r.top - 12);
+  if (d > 1) scrollBy({ top: d, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
 }
 /** 中に足す。null と false は飛ばす（素の append は「false」という文字にしてしまう） */
 export function put(e, ...kids) { for (const c of kids.flat(4)) if (c != null && c !== false) e.append(c.nodeType ? c : String(c)); return e; }

@@ -52,15 +52,24 @@ export const btn = t => [...document.querySelectorAll('#app button, nav button')
 export const until = async (f, ms = 8000) => { const t = Date.now(); while (Date.now() - t < ms) { const v = f(); if (v) return v; await sleep(40); } return null; };
 Object.assign(T, { target, sleep, text, btn, until });
 
+/** 新しく出た内容が、下の固定ボタンに隠れたままになっていないか。隠れていたら T.hid に残す（長くて入りきらず、先頭が画面の上端にあるものは除く） */
+T.hid = {}; T.instant = () => { const f = window.scrollBy; window.scrollBy = o => f.call(window, { ...o, behavior: 'instant' }); T.instant = () => { }; };
+T.cover = () => {
+  const f = document.querySelector('.foot'), b = document.querySelector('.stage .body'); if (!f || !b) return; const lim = f.getBoundingClientRect().top;
+  for (const e of [b.querySelector('.log')?.lastElementChild, ...b.querySelectorAll(':scope>[aria-live]'), document.querySelector('.grades') && b.lastElementChild]) {
+    if (!e) continue; const r = e.getBoundingClientRect(), px = Math.round(Math.min(r.bottom - lim, r.top - 12)); if (r.height && px > 1) { const k = (document.querySelector('.kick,.ask')?.textContent || '会話').slice(0, 24); T.hid[k] = Math.max(T.hid[k] || 0, px); }
+  }
+};
+
 /** 練習を最後まで自動で進める。opt.wrong = 聞き分けをわざと外す割合。途中の画面は T.seen に残る */
 T.seen = new Set(); T.trace = [];
 const vis = b => b && b.isConnected && !b.disabled && !b.closest('[hidden]') && getComputedStyle(b).display !== 'none';
 export async function drive({ wrong = 0.3, max = 400000, stopAt = null, rec = true } = {}) {
-  const t0 = Date.now(); let last = '', same = 0; T.done = false; T.result = null;
+  const t0 = Date.now(); let last = '', same = 0; T.done = false; T.result = null; T.instant();
   // 手本の音を覚えておき、偽のマイクから流す
   if (!window._p) { const A = window.HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { T.lastSrc = this.src; return A.call(this); }; window._p = 1; }
   while (Date.now() - t0 < max) {
-    await sleep(120); const app = document.getElementById('app'), tx = app.innerText;
+    await sleep(120); T.cover(); const app = document.getElementById('app'), tx = app.innerText;
     if (!app.classList.contains('play')) { T.result = '練習画面を抜けた: ' + tx.slice(0, 80); break; }
     const sig = tx.slice(0, 160); same = sig === last ? same + 1 : 0; last = sig; if (same > 260) { T.result = '止まった: ' + tx.slice(0, 300); break; }
     const kick = document.querySelector('.kick')?.textContent || document.querySelector('.ask')?.textContent || ''; T.seen.add(kick);

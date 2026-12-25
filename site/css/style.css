@@ -18,6 +18,7 @@ body{margin:0;word-break:auto-phrase;background:var(--paper);color:var(--ink);fo
 button,input,select,textarea{font:inherit;color:inherit}
 h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
 ul,ol{list-style:none}
+p{text-wrap:pretty}
 a{color:inherit;text-underline-offset:3px}
 :focus-visible{outline:3px solid var(--t1);outline-offset:2px;border-radius:6px}
 [hidden]{display:none!important}
@@ -67,8 +68,8 @@ nav.tabs button[aria-current=page]{color:var(--ink);font-weight:700;border-top-c
 .foot{position:sticky;bottom:0;background:var(--paper);padding:12px 0 calc(16px + env(safe-area-inset-bottom));display:grid;gap:10px;z-index:2}
 .foot .row{flex-wrap:nowrap}
 .foot .row .btn{padding:10px 6px;white-space:nowrap}
-.body>[aria-live]{scroll-margin-bottom:210px}
 .kick{font-size:14px;color:var(--sub);margin-bottom:8px}
+.ph{word-break:keep-all}
 .ask{font-size:23px;line-height:1.5;font-weight:700;text-wrap:pretty}
 .body>*+*{margin-top:18px}
 
