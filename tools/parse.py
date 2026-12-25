@@ -60,8 +60,13 @@ def course():
                 elif k=='+': u['frame']['fills'].append(dict(jp=a[0],**sentence(a[1])))
                 elif k=='A': u['talk']['turns'].append(dict(who='A',jp=a[1],**sentence(a[0])))
                 elif k=='B': u['talk']['turns'].append(dict(who='B',jp=a[0],**sentence(a[1]),alt=[sentence(x.strip()) for x in a[2].split(';') if x.strip()] if len(a)>2 else []))
+                elif k=='*':
+                    x=ln[1:].strip(); assert re.fullmatch(r'(?:[^⟦⟧]|⟦[\u4e00-\u9fff]+⟧)+',x),'⟦⟧ の対応か中身'
+                    u['talk']['turns'][-1].setdefault('gr',[]).append(re.sub(r'(?<=⟧) (?![A-Z＋…])|(?<![A-Z＋…]) (?=⟦)','',x)) # 日本語と隣り合う所だけ詰める
                 else: raise ValueError(ln)
         except Exception as e: raise SystemExit(f'course.txt:{no}: {ln}\n  {e!r}')
+    for u in U:
+        for t in u['talk']['turns']: assert t.get('gr'),('文法解説がない',u['id'],t['han'])
     return U
 def sounds():
     mono=[];pair=[];con=[];m=None

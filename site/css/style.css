@@ -89,7 +89,6 @@ nav.tabs button[aria-current=page]{color:var(--ink);font-weight:700;border-top-c
 .sent.sm .p{font-size:13px}
 .sent.lg{--hs:52px;--cw:84px;--mh:52px;justify-content:center}
 .sent.lg .p{font-size:18px}
-.sy.miss .h,.sy.near .h,.sy.tone .h{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px;text-decoration-color:var(--rec)}
 .sy.tone .h{text-decoration-style:dotted}
 .gloss{font-size:14px;min-height:1.65em;color:var(--sub)}
 .gloss b{color:var(--ink)}
@@ -105,8 +104,8 @@ nav.tabs button[aria-current=page]{color:var(--ink);font-weight:700;border-top-c
 .opt[data-r=ok]{border-color:var(--t2);background:var(--okbg)}
 .opt[data-r=ng]{border-color:var(--rec);background:var(--ngbg)}
 .opt:disabled{cursor:default;color:inherit}
-.opt kbd,.btn kbd{display:none}
-@media (hover:hover) and (pointer:fine) and (min-width:700px){.opt kbd,.btn kbd{display:inline-block;font:12px/1 var(--jp);color:var(--sub);border:1px solid var(--line);border-radius:5px;padding:4px 6px}.opt kbd{position:absolute;left:10px;top:10px}.btn.go kbd{color:inherit;border-color:currentColor;opacity:.65}}
+.opt kbd,.btn kbd,.grades kbd{display:none}
+@media (hover:hover) and (pointer:fine) and (min-width:700px){.opt kbd,.btn kbd{display:inline-block;font:12px/1 var(--jp);color:var(--sub);border:1px solid var(--line);border-radius:5px;padding:4px 6px}.opt kbd{position:absolute;left:10px;top:10px}.grades kbd{display:block;font:11px/1 var(--jp);color:var(--sub);position:absolute;left:7px;top:7px}.btn.go kbd{color:inherit;border-color:currentColor;opacity:.65}}
 .verdict{font-weight:700;min-height:1.7em}
 .hear{width:112px;height:112px;border-radius:50%;margin:8px auto;display:flex;align-items:center;justify-content:center;border:2px solid var(--ink);background:var(--card);cursor:pointer}
 .hear svg{width:44px;height:44px;fill:currentColor}
@@ -127,12 +126,9 @@ nav.tabs button[aria-current=page]{color:var(--ink);font-weight:700;border-top-c
 @media (prefers-color-scheme:dark){.mic.on{color:#10161c}}
 .lv{display:inline-block;width:44px;height:8px;border-radius:4px;background:#fff5;overflow:hidden}
 .lv i{display:block;height:100%;width:100%;background:currentColor;transform-origin:left;transform:scaleX(0)}
-.part{min-height:1.7em;font-family:var(--zh);font-size:19px}
 .grades{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.grades button{border:1px solid var(--line);background:var(--card);border-radius:12px;min-height:64px;padding:8px 2px;font-size:14px;line-height:1.35;cursor:pointer;touch-action:manipulation}
+.grades button{border:1px solid var(--line);background:var(--card);border-radius:12px;min-height:64px;padding:8px 2px;font-size:14px;line-height:1.35;cursor:pointer;touch-action:manipulation;position:relative}
 .grades small{display:block;color:var(--sub);font-size:12px}
-.grades .sug{background:var(--go);color:var(--goink);border-color:var(--go);font-weight:700}
-.grades .sug small{color:inherit;opacity:.8;font-weight:400}
 .tips li{padding:10px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.65}
 .tips li:last-child{border-bottom:1px solid var(--line)}
 
@@ -143,6 +139,17 @@ nav.tabs button[aria-current=page]{color:var(--ink);font-weight:700;border-top-c
 .b .sent{--hs:20px;--cw:30px;--mh:18px}
 .b .sent .p{font-size:12px}
 .b.now{border-color:var(--ink)}
+.alt{margin-top:10px}
+.alt .sent{margin-top:4px}
+/* 文法解説 */
+.gram{border-top:1px solid var(--line);padding:12px 0 4px;font-size:15px;line-height:1.7}
+.gws{display:flex;flex-wrap:wrap;gap:8px 14px}
+.gw{display:flex;flex-direction:column}
+.gw .zh{font-size:19px;line-height:1.4}
+.gw .sub{font-size:12px;line-height:1.4}
+.gram li{padding-left:1em;text-indent:-1em;margin-top:8px}
+.gram li::before{content:'・'}
+.gram li .zh{font-weight:700}
 .count{height:6px;border-radius:3px;background:var(--soft);overflow:hidden}
 .count i{display:block;height:100%;background:var(--rec);transform-origin:left;animation:shrink linear forwards}
 @keyframes shrink{to{transform:scaleX(0)}}

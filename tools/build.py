@@ -1,4 +1,4 @@
-"""採用した音声を mp3 にし、教材・音声・声調の型紙を 1 つの course.json にまとめる
+"""採用した音声を mp3 にし、教材と音声を 1 つの course.json にまとめる
 使い方: build.py <合成済みの wav があるフォルダ>"""
 import sys,os,json,subprocess
 from concurrent.futures import ThreadPoolExecutor
@@ -15,7 +15,7 @@ for u in C:
     for t in u['talk']['turns']: t.pop('m',None)
     for t in u['frame']['fills']: t.pop('m',None)
 for w in [w for g in S['mono']+S['pair'] for w in g]+[w for c in S['contrast'] for p in c['pairs'] for w in p]: att(w)
-json.dump(dict(units=C,sounds=S,tones=json.load(open(f'{D}/tones.json'))),open(f'{R}/data/course.json','w'),ensure_ascii=False,separators=(',',':'))
+json.dump(dict(units=C,sounds=S),open(f'{R}/data/course.json','w'),ensure_ascii=False,separators=(',',':'))
 def enc(k):
     o,f=k; p=f'{R}/audio/{f}'; os.makedirs(os.path.dirname(p),exist_ok=True)
     if not os.path.exists(p) or os.path.getmtime(p)<os.path.getmtime(f'{D}/{o}.wav'): subprocess.run(['ffmpeg','-y','-loglevel','error','-i',f'{D}/{o}.wav','-ac','1','-ar','24000','-c:a','libmp3lame','-b:a','40k',p],check=True)

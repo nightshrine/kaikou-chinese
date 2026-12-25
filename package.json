@@ -2,6 +2,6 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node tools/test_fsrs.mjs && node tools/test_match.mjs && node tools/test_store.mjs && node tools/test_plan.mjs"
+    "test": "node tools/test_fsrs.mjs && node tools/test_store.mjs && node tools/test_plan.mjs"
   }
 }
