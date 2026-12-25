@@ -1,7 +1,7 @@
 import { store, dayNo, merge, clean } from './store.js';
 import { build, order, unitState, currentUnit, dueCards } from './plan.js';
 import { setTable, best } from './match.js';
-import { h, put, swap, zh, ICON, sentence, asSent, shapeSvg, NAME, chart, toast } from './ui.js';
+import { h, put, swap, zh, ICON, sentence, asSent, shapeSvg, NAME, chart, toast, reveal } from './ui.js';
 import * as V from './voice.js';
 import { judge, setTemplates, advise } from './tone.js';
 import { ABOUT } from './about.js';
@@ -160,9 +160,9 @@ async function earStep(s, run) {
         ans = true; bs.forEach((x, j) => { x.disabled = true; if (q.opts[j].ok) x.dataset.r = 'ok'; }); if (!o.ok) b.dataset.r = 'ng';
         store.hit('ear', q.key, o.ok); run.res.ear[0] += o.ok; run.res.ear[1]++;
         put(v, h('p.verdict', null, o.ok ? '正解' : '違います'), sentence(asSent(q.w), { tap: false }), h('p.sub', null, q.w.g));
-        if (o.ok) { const n = main('次へ', () => done(true)); put(foot, n); grab(); await V.wait(1100, sig); return done(true); }
+        if (o.ok) { const n = main('次へ', () => done(true)); put(foot, n); grab(); reveal(v); await V.wait(1100, sig); return done(true); }
         if (q.c) put(v, h('p', { style: 'margin-top:8px' }, q.c.how));
-        put(foot, o.w ? hearBtn(async () => { if (blocked(await say(o.w, { sig, f: o.w.a.find(x => spk(x) === voice) })) === 'ended' && await still(250, sig)) await sound(); }, '選んだ音 → 正解の音') : hearBtn(sound, 'もう一度聞く'), main('次へ', () => done(false))); grab(); foot.scrollIntoView({ block: 'end' });
+        put(foot, o.w ? hearBtn(async () => { if (blocked(await say(o.w, { sig, f: o.w.a.find(x => spk(x) === voice) })) === 'ended' && await still(250, sig)) await sound(); }, '選んだ音 → 正解の音') : hearBtn(sound, 'もう一度聞く'), main('次へ', () => done(false))); grab(); reveal(v);
         await sound();
       };
       put(body, h('p.ask', null, q.ask), hear, h('div.opts', null, bs), v);
@@ -172,7 +172,7 @@ async function earStep(s, run) {
 }
 
 /* ---------- 口（声の高さを図で見る） ---------- */
-const MIC = { denied: 'マイクが許可されていません。ブラウザのアドレス欄か、端末の設定でマイクを許可してください。', nomic: 'マイクが見つかりません。', busy: 'ほかのアプリがマイクを使っています。', unsupported: 'このブラウザでは録音できません。', failed: '録音を始められませんでした。もう一度試してください。', dead: 'マイクから音が届きません。もう一度試してください。', lost: 'マイクが外れました。つなぎ直して、もう一度試してください。', silent: '声が小さくて聞き取れませんでした。マイクに近づいて、もう一度言ってください。', short: '短すぎて調べられませんでした。はっきり伸ばして言ってください。', unvoiced: '声の高さを読み取れませんでした。ささやき声ではなく、はっきり声を出してください。', long: '長すぎるようです。単語だけを、1 回言ってください。' };
+const MIC = { denied: 'マイクが許可されていません。もう一度押して「許可」を選んでください。確認が出ないときは、ブラウザか端末の設定でマイクを許可してください。', nomic: 'マイクが見つかりません。', busy: 'ほかのアプリがマイクを使っています。', unsupported: 'このブラウザでは録音できません。', failed: '録音を始められませんでした。もう一度試してください。', dead: 'マイクから音が届きません。もう一度試してください。', lost: 'マイクが外れました。つなぎ直して、もう一度試してください。', silent: '声が小さくて聞き取れませんでした。マイクに近づいて、もう一度言ってください。', short: '短すぎて調べられませんでした。はっきり伸ばして言ってください。', unvoiced: '声の高さを読み取れませんでした。ささやき声ではなく、はっきり声を出してください。', long: '長すぎるようです。単語だけを、1 回言ってください。' };
 /** 録音ボタン。押すと録り、話し終わると止まる。結果を cb に渡す */
 function recBtn(sig, cb, { max = 4, label = '録音する' } = {}) {
   let busy = false; const lv = h('i'), b = h('button.btn.go.wide.mic', { on: { click: async () => {
@@ -195,14 +195,15 @@ async function mouthStep(s, run) {
       const model1 = () => say(w, { f: w.a[0], sig }).then(blocked), next = h('button.btn', { style: 'flex:1', on: { click: () => finish1() } }, 'とばす', kbd('→')); keys.ArrowRight = click(next);
       const finish1 = () => { if (tries) store.hit('mouth', pairKey(w), best, 8); done(best); };
       const again = h('button.btn', { style: 'flex:1', hidden: true, on: { click: async () => { if (await V.play(url, { sig }) === 'ended' && await still(200, sig)) model1(); } } }, '聞き比べ');
+      const tell = t => { swap(msg, h('p.note', null, t)); reveal(msg); };
       const rb = recBtn(sig, x => {
-        if (x.err) { if (x.err !== 'stopped') swap(msg, h('p.note', null, MIC[x.err] || MIC.failed)); if (['denied', 'nomic', 'unsupported'].includes(x.err)) swap(next, '次へ'); return; }
-        const c = V.analyse(x); if (!c.ok) return swap(msg, h('p.note', null, MIC[c.why]));
-        if (url) URL.revokeObjectURL(url); url = V.toWav(x.x, x.sr); again.hidden = false; if (c.v.length > 220) return swap(msg, h('p.note', null, MIC.long));
+        if (x.err) { if (x.err !== 'stopped') tell(MIC[x.err] || MIC.failed); if (['denied', 'nomic', 'unsupported'].includes(x.err)) swap(next, '次へ'); return; }
+        const c = V.analyse(x); if (!c.ok) return tell(MIC[c.why]);
+        if (url) URL.revokeObjectURL(url); url = V.toWav(x.x, x.sr); again.hidden = false; if (c.v.length > 220) return tell(MIC.long);
         tries++; run.res.say++; store.day({ say: 1 }); store.pushMed(c.med); const j = judge(c, w.t, store.myRef());
         mine = { v: minus(c.v, c.med + (j.shift || 0)) }; draw(mine); best ||= j.ok;
         swap(msg, h('p.verdict', null, j.ok ? '声調の動きが手本に合っています' : `「${j.heard.map(t => t === 5 ? '軽声' : t + ' 声').join(' ＋ ')}」に近い動きです`), !j.ok && h('p', null, advise(j, w.t)));
-        swap(next, '次へ', kbd('→')); if (j.ok || tries >= 3) { next.classList.add('go'); } msg.scrollIntoView({ block: 'nearest' });
+        swap(next, '次へ', kbd('→')); if (j.ok || tries >= 3) { next.classList.add('go'); } reveal(msg);
       });
       put(foot, rb, h('div.row', null, (() => { const b = hearBtn(model1, '手本'); b.classList.remove('wide'); b.style.flex = '1'; return b; })(), again, next));
       if (await still(250, sig) && await model1() === 'blocked') toast('「手本」を押すと音が鳴ります。');
@@ -239,10 +240,10 @@ function speak(ctx, targets, cb, { shown = Date.now(), giveup = '答えを見る
   const ui = () => {
     if (!asrOn()) return self();
     const part = h('p.part', { lang: 'zh-Hans' }), b = h('button.btn.go.wide.mic', { on: { click: async () => {
-      if (on) return V.finishListening(); on = true; const first0 = Date.now() - shown; b.classList.add('on'); swap(b, '聞く準備をしています'); swap(info, part); part.textContent = '';
+      if (on) return V.finishListening(); on = true; const first0 = Date.now() - shown; b.classList.add('on'); swap(b, '聞く準備をしています'); swap(info, part); part.textContent = ''; ctx.keep?.();
       const x = await V.listen({ sig, onpart: t => { part.textContent = t; }, onready: () => swap(b, '話してください（押すと終わり）') });
       on = false; if (x.err === 'abort' || sig.aborted || over) return; b.classList.remove('on'); swap(b, h('span', { html: ICON.mic, style: 'display:inline-flex' }), 'もう一度話す', kbd('Space'));
-      if (x.err) { if (x.err !== 'stopped') swap(info, h('p.note', null, ERR[x.err] || ERR.failed, V.asr.ok ? '' : ' 自分で判断する形に切り替えます。')); if (!V.asr.ok) self(); else if (x.err !== 'stopped' && ++miss === 2) put(box, h('button.link', { on: { click: () => { swap(info); self(); } } }, '声に出して、自分で判断する')); return; }
+      if (x.err) { if (x.err !== 'stopped') swap(info, h('p.note', null, ERR[x.err] || ERR.failed, V.asr.ok ? '' : ' 自分で判断する形に切り替えます。')), ctx.keep?.(); if (!V.asr.ok) self(); else if (x.err !== 'stopped' && ++miss === 2) put(box, h('button.link', { on: { click: () => { swap(info); self(); } } }, '声に出して、自分で判断する')); return; }
       store.day({ say: 1 }); end({ r: best(targets.map(sylsOf), x.alts), first: first0 + x.first });
     } } }, h('span', { html: ICON.mic, style: 'display:inline-flex' }), '話す', kbd('Space')); keys[' '] = click(b);
     const g = h('button.btn.wide', { on: { click: () => end({ r: null, first: null, gave: true }) } }, giveup, kbd('→')); keys.ArrowRight = click(g); swap(box, b, g);
@@ -274,7 +275,7 @@ function recallOne(id, run, at, graded = true, label = '思い出す') {
       const G = [[1, '出なかった'], [2, 'つっかえた'], [3, '言えた'], [4, 'すぐ言えた']], t = dayNo();
       const bs = G.map(([g, t1]) => { const n = g === 1 ? 0 : NEXT.preview(c, g, t); return h('button' + (g === sug ? '.sug' : ''), { on: { click: () => { if (graded) store.grade(id, g); done(g); } } }, t1, h('small', null, graded ? DAYS(n) : '練習')); });
       bs.forEach((b, i) => { keys[String(i + 1)] = click(b); }); keys[' '] = click(bs[sug - 1]);
-      swap(foot, h('p.sub', null, r ? '違うと思ったら、別の評価を選んでください' : '手本と比べて、どうでしたか'), h('div.grades', null, bs), hearBtn(hear, '手本を聞く')); grab(); foot.scrollIntoView({ block: 'end' });
+      swap(foot, h('p.sub', null, r ? '違うと思ったら、別の評価を選んでください' : '手本と比べて、どうでしたか'), h('div.grades', null, bs), hearBtn(hear, '手本を聞く')); grab(); reveal(ans);
       await hear();
     }, { shown });
   });
@@ -297,15 +298,15 @@ function introLine(id, run, at) {
   return step(run, at, async ({ body, foot, sig, done }) => {
     const msg = h('div', { 'aria-live': 'polite' }); let url = null, n = 0; sig.addEventListener('abort', () => url && URL.revokeObjectURL(url));
     put(body, h('p.kick', null, `新しい文（${u.title}）`), h('p.ask', null, s.jp), sentence(s), s.note && h('p.sub', null, noted(s.note)), h('p.sub', null, '語を押すと意味が出ます。'), msg);
-    const hear = () => say(s, { f: s.a[n++ % s.a.length], sig }).then(blocked);
+    const hear = () => say(s, { f: s.a[n++ % s.a.length], sig }).then(blocked), tell = (...t) => { swap(msg, h('p.note', null, t)); reveal(msg); };
     const mine = h('button.btn', { style: 'flex:1', hidden: true, on: { click: async () => { if (await V.play(url, { sig }) === 'ended' && await still(200, sig)) hear(); } } }, '聞き比べ');
     const nx = h('button.btn', { style: 'flex:1', on: { click: () => done() } }, '次へ', kbd('→')); keys.ArrowRight = click(nx);
     const hb = hearBtn(hear, '手本'); hb.classList.remove('wide'); hb.style.flex = '1';
     put(foot, recBtn(sig, x => {
-      if (x.err) { if (x.err !== 'stopped') swap(msg, h('p.note', null, MIC[x.err] || MIC.failed, ' 録音しなくても、声に出してまねれば進めます。')); return; }
-      const c = V.analyse(x); if (!c.ok) return swap(msg, h('p.note', null, MIC[c.why]));
+      if (x.err) { if (x.err !== 'stopped') tell(MIC[x.err] || MIC.failed, ' 録音しなくても、声に出してまねれば進めます。'); return; }
+      const c = V.analyse(x); if (!c.ok) return tell(MIC[c.why]);
       if (url) URL.revokeObjectURL(url); url = V.toWav(x.x, x.sr); mine.hidden = false; run.res.say++; store.day({ say: 1 }); store.pushMed(c.med);
-      swap(msg, chart({ ...s.m, t: s.w.flatMap(w => w.t) }, { v: minus(c.v, c.med) }, '手本とあなたの声の高さ'), h('p.key', { style: 'margin-top:8px' }, h('span', null, h('i.m'), '手本'), h('span', null, h('i'), 'あなた')), h('p.sub', null, '上がる所と下がる所が手本と同じ向きなら、伝わる声調になっています。')); nx.classList.add('go'); msg.scrollIntoView({ block: 'nearest' });
+      swap(msg, chart({ ...s.m, t: s.w.flatMap(w => w.t) }, { v: minus(c.v, c.med) }, '手本とあなたの声の高さ'), h('p.key', { style: 'margin-top:8px' }, h('span', null, h('i.m'), '手本'), h('span', null, h('i'), 'あなた')), h('p.sub', null, '上がる所と下がる所が手本と同じ向きなら、伝わる声調になっています。')); nx.classList.add('go'); reveal(msg);
     }, { max: 9, label: 'まねて録音する' }), h('div.row', null, hb, mine, nx));
     if (!await still(300, sig)) return; const r = await hear(); if (r === 'blocked') return toast('「手本」を押すと音が鳴ります。'); if (r === 'ended') { if (await still(700, sig)) await hear(); }
   });
@@ -325,11 +326,11 @@ async function talkStep(s, run) {
   await step(run, 0, ({ body, foot, done }) => { put(body, h('p.kick', null, `会話 ${lv} / 3`), h('h1.ask', null, u.talk.scene), h('p', null, h('b', null, LV[lv][0])), h('p', null, LV[lv][1])); put(foot, main('会話を始める', () => done())); });
   T.forEach(t => V.preload(src(t.a[0]))); let ok = 0;
   await step(run, 0.5, async ctx => {
-    const { body, foot, sig, done } = ctx, log = h('div.log'); put(body, log); const down = () => foot.scrollIntoView({ block: 'end', behavior: 'smooth' }), py = st().set.pinyin;
+    const { body, foot, sig, done } = ctx, log = h('div.log'); put(body, log); const down = ctx.keep = () => reveal(log.lastElementChild), py = st().set.pinyin;
     const voice = run.mv ||= Math.floor(Math.random() * 2);
     for (const t of T) {
       if (t.who === 'A') {
-        const txt = h('div', null, sentence(t, { py }), h('p.sub', null, t.jp)), show = h('button.link', { on: { click: () => { show.replaceWith(txt); } } }, '文字を見る');
+        const txt = h('div', null, sentence(t, { py }), h('p.sub', null, t.jp)), show = h('button.link', { on: { click: () => { show.replaceWith(txt); reveal(txt); } } }, '文字を見る');
         put(log, h('div.b', null, h('div.top', { style: 'display:flex;gap:12px;align-items:center' }, play1(t, sig), lv === 1 ? txt : show))); swap(foot); down();
         const r = await say(t, { sig }); if (r === 'blocked') toast('再生ボタンを押すと音が鳴ります。'); else if (r === 'failed') { blocked(r); if (show.isConnected) show.replaceWith(txt); }
         await V.wait(250, sig); continue;
